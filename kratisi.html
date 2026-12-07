@@ -60,6 +60,21 @@
       <p id="epivevaiosi-keimeno"></p>
       <p><a href="index.html">Νέα αναζήτηση</a> · <a href="kratiseis.html">Οι κρατήσεις</a></p>
     </section>
+     <section class="panel" aria-label="Ακύρωση κράτησης">
+      <h2>Ακύρωση κράτησης</h2>
+      <form id="forma-akyrosis" novalidate>
+        <p>
+          <label for="akyrosi-kodikos">Κωδικός κράτησης</label>
+          <input type="text" id="akyrosi-kodikos" name="kodikos" placeholder="ΚΡ-4821" required>
+        </p>
+        <p>
+          <label for="akyrosi-email">Email</label>
+          <input type="email" id="akyrosi-email" name="email" placeholder="it2xxxx@hua.gr" required>
+        </p>
+        <button type="submit">Ακύρωση κράτησης</button>
+      </form>
+      <p id="minima-akyrosi" class="minima" role="status"></p>
+    </section>
   </main>
 
   <footer class="ypo">
