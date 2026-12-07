@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Αναζήτηση αίθουσας – Κρατήσεις αιθουσών μελέτης</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="anazitisi">
+  <a class="skip" href="#kyrio">Μετάβαση στο περιεχόμενο</a>
+
+  <header class="kefalida">
+    <div class="periektis kefalida-plegma">
+      <a class="logotypo" href="index.html">Κρατήσεις αιθουσών μελέτης</a>
+      <nav aria-label="Κύρια πλοήγηση">
+        <ul>
+          <li><a href="index.html" aria-current="page">Αναζήτηση</a></li>
+          <li><a href="kratiseis.html">Οι κρατήσεις</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="kyrio" class="periektis">
+    <p id="epideixi" class="epideixi" hidden>Λειτουργία επίδειξης: ο server δεν απαντά, οπότε τα δεδομένα είναι ψεύτικα και τίποτα δεν αποθηκεύεται.</p>
+
+    <h1>Βρείτε διαθέσιμη αίθουσα</h1>
+    <p class="ypotitlos">Επιλέξτε μέρα, ώρα και αριθμό ατόμων. Κάθε κράτηση διαρκεί μία ώρα.</p>
+
+    <section class="panel" aria-label="Κριτήρια αναζήτησης">
+      <form id="forma-anazitisis" class="forma-grammi" novalidate>
+        <div class="pedio">
+          <label for="imera">Ημερομηνία</label>
+          <input type="date" id="imera" name="date" required aria-describedby="imera-sfalma">
+          <p id="imera-sfalma" class="sfalma-pediou"></p>
+        </div>
+        <div class="pedio">
+          <label for="ora">Ώρα</label>
+          <select id="ora" name="time">
+            <option value="09:00">09:00</option>
+            <option value="10:00">10:00</option>
+            <option value="11:00" selected>11:00</option>
+            <option value="12:00">12:00</option>
+            <option value="13:00">13:00</option>
+            <option value="14:00">14:00</option>
+            <option value="15:00">15:00</option>
+            <option value="16:00">16:00</option>
+          </select>
+        </div>
+        <div class="pedio">
+          <label for="atoma">Άτομα</label>
+          <select id="atoma" name="people">
+            <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option>
+            <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+          </select>
+        </div>
+        <div class="pedio pedio-koumpi">
+          <button type="submit" class="koumpi">Αναζήτηση</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="apotelesmata" aria-labelledby="titlos-apotelesmaton" hidden>
+      <h2 id="titlos-apotelesmaton" tabindex="-1"></h2>
+      <p id="keno" class="minima-keno" hidden>Δεν βρέθηκε ελεύθερη αίθουσα για τόσα άτομα εκείνη την ώρα. Δοκιμάστε άλλη ώρα ή λιγότερα άτομα.</p>
+      <ul id="lista-aithouson" class="kartes"></ul>
+    </section>
+  </main>
+
+  <footer class="ypo">
+    <div class="periektis">
+      <p>Φοιτητική εργασία, δεν είναι επίσημη υπηρεσία της βιβλιοθήκης.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

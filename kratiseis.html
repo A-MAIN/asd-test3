@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Οι κρατήσεις – Κρατήσεις αιθουσών μελέτης</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="kratiseis">
+  <a class="skip" href="#kyrio">Μετάβαση στο περιεχόμενο</a>
+
+  <header class="kefalida">
+    <div class="periektis kefalida-plegma">
+      <a class="logotypo" href="index.html">Κρατήσεις αιθουσών μελέτης</a>
+      <nav aria-label="Κύρια πλοήγηση">
+        <ul>
+          <li><a href="index.html">Αναζήτηση</a></li>
+          <li><a href="kratiseis.html" aria-current="page">Οι κρατήσεις</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="kyrio" class="periektis">
+    <p id="epideixi" class="epideixi" hidden>Λειτουργία επίδειξης: ο server δεν απαντά, οπότε τα δεδομένα είναι ψεύτικα και τίποτα δεν αποθηκεύεται.</p>
+
+    <h1>Καταχωρισμένες κρατήσεις</h1>
+    <p class="ypotitlos">Τα στοιχεία έρχονται από τη βάση δεδομένων του server.</p>
+
+    <section class="panel" aria-label="Λίστα κρατήσεων">
+      <div class="pinakas-kylisi">
+        <table class="pinakas">
+          <caption class="sr-only">Όλες οι κρατήσεις</caption>
+          <thead>
+            <tr>
+              <th scope="col">Κωδικός</th>
+              <th scope="col">Αίθουσα</th>
+              <th scope="col">Ημερομηνία</th>
+              <th scope="col">Ώρα</th>
+              <th scope="col">Όνομα</th>
+            </tr>
+          </thead>
+          <tbody id="soma-pinaka"></tbody>
+        </table>
+      </div>
+      <p id="minima-pinaka" class="minima" role="status"></p>
+    </section>
+
+  </main>
+
+  <footer class="ypo">
+    <div class="periektis">
+      <p>Φοιτητική εργασία, δεν είναι επίσημη υπηρεσία της βιβλιοθήκης.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

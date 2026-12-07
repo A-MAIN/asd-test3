@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ολοκλήρωση κράτησης – Κρατήσεις αιθουσών μελέτης</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="kratisi">
+  <a class="skip" href="#kyrio">Μετάβαση στο περιεχόμενο</a>
+
+  <header class="kefalida">
+    <div class="periektis kefalida-plegma">
+      <a class="logotypo" href="index.html">Κρατήσεις αιθουσών μελέτης</a>
+      <nav aria-label="Κύρια πλοήγηση">
+        <ul>
+          <li><a href="index.html">Αναζήτηση</a></li>
+          <li><a href="kratiseis.html">Οι κρατήσεις</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="kyrio" class="periektis">
+    <p id="epideixi" class="epideixi" hidden>Λειτουργία επίδειξης: ο server δεν απαντά, οπότε τα δεδομένα είναι ψεύτικα και τίποτα δεν αποθηκεύεται.</p>
+
+    <p><a id="piso" href="index.html">‹ Πίσω στην αναζήτηση</a></p>
+    <h1>Ολοκλήρωση κράτησης</h1>
+    <p class="ypotitlos">Επιλογή: <strong id="epilogi"></strong></p>
+
+    <p id="lathos-epilogis" class="minima-lathos" hidden></p>
+
+    <section id="tmima-formas" class="panel" aria-label="Στοιχεία κράτησης">
+      <form id="forma-kratisis" novalidate>
+        <div class="pedio">
+          <label for="onoma">Ονοματεπώνυμο</label>
+          <input type="text" id="onoma" name="name" autocomplete="name" maxlength="100" required aria-describedby="onoma-sfalma">
+          <p id="onoma-sfalma" class="sfalma-pediou"></p>
+        </div>
+        <div class="pedio">
+          <label for="email">Ιδρυματικό email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-sfalma">
+          <p id="email-sfalma" class="sfalma-pediou"></p>
+        </div>
+        <div class="pedio">
+          <label for="skopos">Σκοπός</label>
+          <select id="skopos" name="purpose">
+            <option value="Μελέτη">Μελέτη</option>
+            <option value="Ομαδική εργασία">Ομαδική εργασία</option>
+            <option value="Online μάθημα">Online μάθημα</option>
+          </select>
+        </div>
+        <p id="minima-server" class="sfalma-pediou" role="alert"></p>
+        <button type="submit" class="koumpi">Επιβεβαίωση κράτησης</button>
+      </form>
+    </section>
+
+    <section id="epivevaiosi" class="minima-epitixias" aria-labelledby="epivevaiosi-titlos" hidden>
+      <h2 id="epivevaiosi-titlos" tabindex="-1">Η κράτηση ολοκληρώθηκε</h2>
+      <p id="epivevaiosi-keimeno"></p>
+      <p><a href="index.html">Νέα αναζήτηση</a> · <a href="kratiseis.html">Οι κρατήσεις</a></p>
+    </section>
+  </main>
+
+  <footer class="ypo">
+    <div class="periektis">
+      <p>Φοιτητική εργασία, δεν είναι επίσημη υπηρεσία της βιβλιοθήκης.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

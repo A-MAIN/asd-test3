@@ -1,0 +1,166 @@
+/* Κρατήσεις αιθουσών μελέτης – style.css
+   Τα χρώματα είναι εδώ, στην αρχή (:root).
+   Το χρώμα της κεφαλίδας (header) το δίνει η κλάση .kefalida, με τη μεταβλητή --kefalida. */
+
+:root {
+  --kefalida: #143a6b;       /* κεφαλίδα: λευκό κείμενο, αντίθεση 11:1 */
+  --koumpi: #0b5cad;         /* κουμπιά: λευκό κείμενο, αντίθεση 6.6:1 */
+  --koumpi-hover: #084a8c;
+  --fonto: #f4f6fa;
+  --karta: #ffffff;
+  --perigramma: #d9dee7;
+  --keimeno: #1f2733;
+  --deutero: #4b5563;
+  --epitixia: #1d6b34;
+  --epitixia-fonto: #eaf5ee;
+  --lathos: #a51d24;
+  --epideixi-fonto: #fff4d6;
+  --epideixi-perigramma: #e0b84a;
+  --focus: #f2b705;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--keimeno);
+  background: var(--fonto);
+}
+
+.periektis { max-width: 960px; margin: 0 auto; padding: 0 1.25rem; }
+
+a { color: var(--koumpi); }
+
+/* Ορατό focus για πληκτρολόγιο */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+h1:focus, h2:focus { outline: none; }
+
+.skip { position: absolute; left: -999px; top: 0; }
+.skip:focus { left: 1rem; top: 1rem; background: #fff; color: var(--keimeno); padding: .5rem 1rem; z-index: 10; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Κεφαλίδα ---------- */
+
+.kefalida { background: var(--kefalida); color: #fff; }
+.kefalida-plegma {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: .5rem; min-height: 4.25rem; padding-top: .5rem; padding-bottom: .5rem;
+}
+.logotypo { color: #fff; font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+.kefalida nav ul { display: flex; gap: .25rem; list-style: none; margin: 0; padding: 0; }
+.kefalida nav a {
+  display: block; color: #fff; text-decoration: none;
+  padding: .5rem .75rem; border-radius: 6px;
+}
+.kefalida nav a:hover { background: rgba(255, 255, 255, .12); }
+.kefalida nav a[aria-current="page"] { background: rgba(255, 255, 255, .18); font-weight: 600; }
+
+/* ---------- Περιεχόμενο ---------- */
+
+main { padding-top: 1rem; padding-bottom: 2rem; }
+h1 { font-size: 1.6rem; margin: .25rem 0 .25rem; }
+h2 { font-size: 1.25rem; margin: 1.5rem 0 .75rem; }
+.ypotitlos { color: var(--deutero); margin-top: 0; }
+
+.panel {
+  background: var(--karta);
+  border: 1px solid var(--perigramma);
+  border-radius: 10px;
+  padding: 1.25rem 1.75rem;
+  margin: 1.25rem 0;
+}
+
+.epideixi {
+  background: var(--epideixi-fonto);
+  border: 1px solid var(--epideixi-perigramma);
+  border-radius: 8px;
+  padding: .75rem 1rem;
+  margin: 0 0 1rem;
+}
+
+/* ---------- Φόρμες ---------- */
+
+.forma-grammi { display: flex; flex-wrap: wrap; gap: 0 1.25rem; align-items: flex-start; }
+.forma-grammi .pedio { flex: 1 1 12rem; }
+.pedio { display: flex; flex-direction: column; margin-bottom: 1rem; max-width: 26rem; }
+.pedio-koumpi { justify-content: flex-end; align-self: stretch; padding-top: 1.85rem; }
+label { font-weight: 600; margin-bottom: .35rem; }
+input, select {
+  font: inherit; padding: .6rem .75rem; min-height: 2.75rem;
+  border: 1px solid #6b7586; border-radius: 6px; background: #fff; color: var(--keimeno);
+}
+[aria-invalid="true"] { border: 2px solid var(--lathos); }
+.sfalma-pediou { color: var(--lathos); font-weight: 600; margin: .35rem 0 0; }
+.sfalma-pediou:empty { display: none; }
+#minima-server { margin: 0 0 1rem; }
+
+.koumpi {
+  display: inline-block; text-align: center; text-decoration: none;
+  font: inherit; font-weight: 600; color: #fff; background: var(--koumpi);
+  border: 0; border-radius: 6px; padding: .65rem 1.25rem; min-height: 2.75rem; cursor: pointer;
+}
+.koumpi:hover { background: var(--koumpi-hover); }
+
+.minima { min-height: 1.5em; margin: .75rem 0 0; font-weight: 600; }
+.minima.epitixia { color: var(--epitixia); }
+.minima.lathos { color: var(--lathos); }
+.minima-lathos { color: var(--lathos); font-weight: 600; }
+
+.minima-epitixias {
+  background: var(--epitixia-fonto);
+  border: 1px solid #b9dcc5;
+  border-left: 6px solid var(--epitixia);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0;
+}
+.minima-epitixias h2 { margin-top: 0; font-size: 1.15rem; }
+
+/* ---------- Αποτελέσματα αναζήτησης ---------- */
+
+.kartes {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1rem;
+}
+.karta {
+  display: flex; flex-direction: column;
+  background: var(--karta); border: 1px solid var(--perigramma);
+  border-radius: 10px; padding: 1rem 1.25rem;
+}
+.karta h3 { margin: 0 0 .35rem; font-size: 1.1rem; }
+.karta p { margin: 0 0 .35rem; color: var(--deutero); }
+.karta .koumpi { margin-top: auto; }
+.etiketa { align-self: flex-start; font-size: .85rem; font-weight: 600; padding: .1rem .5rem; border-radius: 999px; }
+.karta .etiketa-eleftheri { background: var(--epitixia-fonto); color: var(--epitixia); }
+.karta .etiketa-piasmeni { background: #fbeaea; color: var(--lathos); }
+.minima-keno { font-weight: 600; }
+
+/* ---------- Πίνακας κρατήσεων ---------- */
+
+.pinakas-kylisi { overflow-x: auto; }
+.pinakas { width: 100%; border-collapse: collapse; }
+.pinakas th, .pinakas td { text-align: left; padding: .6rem .75rem; border-bottom: 1px solid var(--perigramma); }
+.pinakas thead th { background: #edf0f5; }
+
+/* ---------- Υποσέλιδο ---------- */
+
+.ypo { border-top: 1px solid var(--perigramma); color: var(--deutero); font-size: .9rem; }
+.ypo p { margin: 1rem 0; }
+
+/* ---------- Κινητό ---------- */
+
+@media (max-width: 600px) {
+  .panel { padding: 1rem; }
+  .pedio-koumpi { padding-top: 0; }
+  .koumpi { width: 100%; }
+}
