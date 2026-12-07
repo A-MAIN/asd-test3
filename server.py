@@ -193,9 +193,12 @@ def cancel_booking():
         row = db.execute("SELECT email FROM bookings WHERE code = ?", (code,)).fetchone()
         if row is None:
             return jsonify({"error": "Δεν υπάρχει κράτηση με αυτόν τον κωδικό."}), 404
+        db.execute("DELETE FROM bookings WHERE code = ?", (code,))''
+        if row["email"].lower() != email.lower():
+            return jsonify({"error": "Το email δεν ταιριάζει με της κράτησης."}), 403
         db.execute("DELETE FROM bookings WHERE code = ?", (code,))
+        return jsonify({"message": f"Η κράτηση {code} ακυρώθηκε."}), 200
 
-    return jsonify({"message": f"Η κράτηση {code} ακυρώθηκε."}), 200
     return jsonify({"code": code, "room": room, "date": d, "time": t, "name": name}), 201
 
 
