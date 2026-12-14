@@ -151,6 +151,12 @@ def create_booking():
     if not isinstance(data, dict):
         return jsonify({"error": "Τα στοιχεία πρέπει να σταλούν ως JSON."}), 400
 
+@app.delete("/api/bookings")
+def cancel_booking():
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"error": "Τα στοιχεία πρέπει να σταλούν ως JSON."}), 400
+
     room = str(data.get("room", "")).strip()
     d = str(data.get("date", "")).strip()
     t = str(data.get("time", "")).strip()
@@ -183,8 +189,18 @@ def create_booking():
         except sqlite3.IntegrityError:
             # UNIQUE(room, date, time): κάποιος άλλος την έκλεισε πρώτος
             return jsonify({"error": "Η αίθουσα μόλις κρατήθηκε από κάποιον άλλο. Διαλέξτε άλλη ώρα."}), 409
+        
+        row = db.execute("SELECT email FROM bookings WHERE code = ?", (code,)).fetchone()
+        if row is None:
+            return jsonify({"error": "Δεν υπάρχει κράτηση με αυτόν τον κωδικό."}), 404
+        db.execute("DELETE FROM bookings WHERE code = ?", (code,))
+        if row["email"].lower() != email.lower():
+            return jsonify({"error": "Το email δεν ταιριάζει με της κράτησης."}), 403
+        db.execute("DELETE FROM bookings WHERE code = ?", (code,))
+        return jsonify({"message": f"Η κράτηση {code} ακυρώθηκε."}), 200
 
     return jsonify({"code": code, "room": room, "date": d, "time": t, "name": name}), 201
+
 
 
 # ---------- Σφάλματα ----------
@@ -195,6 +211,9 @@ def not_found(e):
         return jsonify({"error": "Δεν υπάρχει αυτή η διεύθυνση του API."}), 404
     return "404 – Η σελίδα δεν βρέθηκε.", 404
 
+@app.errorhandler(403)
+def access_denied(e):
+    return "403 – access to this page is denied.", 403
 
 @app.errorhandler(405)
 def not_allowed(e):

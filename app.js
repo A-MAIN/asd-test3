@@ -347,3 +347,43 @@ if (document.body.dataset.page === "kratiseis") fortoseKratiseis();
      if (forma) { forma.addEventListener("submit", ...); }
    Μπορείτε να χρησιμοποιήσετε τις steileAitima, deixeMinima
    και fortoseKratiseis. */
+
+const formaAkyrosis = document.getElementById("forma-akyrosis");
+if (formaAkyrosis) {
+  const pedioKodikou = document.getElementById("akyrosi-kodikos");
+  const pedioEmailAkyrosis = document.getElementById("akyrosi-email");
+  const minimaAkyrosis = document.getElementById("minima-akyrosi");
+
+  formaAkyrosis.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const kodikos = pedioKodikou.value.trim();
+    const email = pedioEmailAkyrosis.value.trim();
+
+    if (!kodikos || !email) {
+      deixeMinima(minimaAkyrosis, "Συμπληρώστε κωδικό και email.", "lathos");
+      return;
+    }
+
+    const apantisi = await steileAitima(
+      "DELETE",
+      "api/bookings/" + encodeURIComponent(kodikos),
+      { email }
+    );
+
+    if (apantisi.ok) {
+      deixeMinima(minimaAkyrosis, apantisi.data.message, "epitixia");
+      formaAkyrosis.reset();
+      fortoseKratiseis(); // ξαναφορτώνει τον πίνακα χωρίς τη σβησμένη κράτηση
+    } else if (apantisi.server) {
+      // 400, 403 ή 404: το μήνυμα του server
+      deixeMinima(minimaAkyrosis, apantisi.data.error || "Κάτι πήγε στραβά.", "lathos");
+    } else {
+      deixeEpideixi();
+      deixeMinima(
+        minimaAkyrosis,
+        apantisi.data.error || "Λειτουργία επίδειξης: δεν υπάρχει server, η κράτηση δεν ακυρώθηκε.",
+        "lathos"
+      );
+    }
+  });
+}
